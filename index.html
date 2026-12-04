@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<!--
+  Kishan Patel Portfolio
+  CNIB AI Apprenticeship, Weeks 5 and 6 assignment.
+
+  File overview:
+  This is the only HTML page in the project. All portfolio sections are on this page,
+  and the navigation links jump to each section using bookmark links (href="#id").
+  All styling is in the external stylesheet styles.css. The page uses no JavaScript.
+
+  AI review:
+  
+  Help received: I used Claude, an AI assistant, to plan this assignment, turn my
+  resume details into page content in structured way, write code comments.
+  
+  What I accepted: the semantic page structure, some suggested content writing.
+  
+  What I rejected: I rejected the skills section from two lists into one
+  list. I rejected the suggested
+  portfolio project card with my Assignment 2 website project. I removed my phone
+  number from the public resume to protect my privacy. I also edited some wording.
+  
+  How I checked: Claude ran an HTML validator, which found no errors, and confirmed
+  every bookmark link matches a unique id. I reviewed each change with the VS Code
+  diff before committing, and tested the page with Tab, Shift+Tab, Enter and zoom at 200% and 400%.
+-->
+
+<html lang="en-CA">
+<head>
+  <!-- Character set and viewport: the viewport line lets the layout fit phone 
+   and tablet screens. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Kishan Patel.">
+
+  <!-- Browser tab title includes my name, as the assignment requires. -->
+  <title>Kishan Patel | Portfolio</title>
+
+  <!-- Relative path: styles.css is in the same folder as this file, so the
+       link works locally and on GitHub Pages. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip link: the first focusable item on the page, so keyboard and
+       screen reader users can jump past the header and navigation
+       straight to the main content (id="main"). -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== HEADER: Welcome section =====
+       My name and welcome message. This holds the only h1 on the page.
+       id="header" is also the target of the Back to top link in the footer. -->
+  <header id="header">
+    <h1>Kishan Patel</h1>
+    <p class="tagline">Technology apprentice, CNIB AI Apprenticeship Program</p>
+    <p>Welcome to my portfolio. I am an apprentice in the CNIB AI Apprenticeship Program,
+        where I am learning HTML, CSS, JavaScript, Git and artificial intelligence,
+        with a strong focus on accessible web design.</p>
+    <p>My goal is to find a paid internship or work placement in web development, AI,
+        data analytics or IT support.</p>
+  </header>
+
+  <!-- ===== MAIN NAVIGATION =====
+       Works as a table of contents for this single page.
+       Each href (for example #about) matches a unique section id below.
+       The list is styled with Flexbox in styles.css so the links wrap on 
+       narrow screens. -->
+  <nav>
+    <ul class="nav-list">
+      <li><a href="#about">About me</a></li>
+      <li><a href="#skills">Skills and learning</a></li>
+      <li><a href="#education">Education and certifications</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact and profiles</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== MAIN CONTENT =====
+       One main element holds every portfolio section.
+       id="main" is the target of the skip link. -->
+  <main id="main">
+
+    <!-- ABOUT ME: background, photo and goals.
+         The photo uses a relative path to the images folder, and its alt text
+         identifies me for screen reader users. -->
+    <section id="about">
+      <h2>About me</h2>
+      <div class="about-layout">
+        <img class="profile-photo" src="images/kishan_patel.jpg" alt="Portrait of Kishan Patel">
+        <div>
+          <p>I live in Hamilton, Ontario. I hold a Bachelor of
+            Engineering in Computer Science from Gujarat Technological University
+            and an Ontario college diploma as a Computer Systems Technician
+            (Software Support) from Mohawk College.</p>
+          <p>I have worked part time at Walmart Canada
+            since 2017 as a Customer Service and
+            Front End Checkout Team Associate.
+            I process customer transactions, help customers
+            with self checkout scanning and payment issues,
+            and train new associates.</p>
+          <p>From 2016 to 2017, I worked as a Data Analyst Intern
+            at TechOnLab in Gujarat, India, where I wrote SQL queries,
+            cleaned data and prepared reports for managers.</p>
+          <p>I am interested in web development, artificial intelligence,
+            data analytics and IT support, and I am building accessible
+            web design skills through my apprenticeship.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS AND LEARNING: one list of skills.
+         Skills I am still learning are marked "still developing" in the
+         visible text, so screen reader users hear the same information. -->
+    <section id="skills">
+      <h2>Skills and learning</h2>
+      <p>Skills marked "still developing" are ones I am currently learning 
+        in my apprenticeship.</p>
+      <ul class="skill-list">
+        <li><strong>Web development:</strong> HTML, CSS, responsive design</li>
+        <li><strong>Web accessibility:</strong> semantic HTML, keyboard navigation, focus indicators, colour contrast, ARIA basics</li>
+        <li><strong>Data analysis:</strong> SQL (SQL Server and MySQL), Python (pandas, NumPy, Matplotlib), data cleaning and validation</li>
+        <li><strong>Data and reporting:</strong> Excel (pivot tables, XLOOKUP, Power Query), Tableau, Power BI</li>
+        <li><strong>IT support:</strong> Windows, macOS, Active Directory, ServiceNow, troubleshooting</li>
+        <li><strong>Tools:</strong> Git, GitHub, Visual Studio Code, Microsoft Office</li>
+        <li><strong>JavaScript:</strong> working with the DOM, events, form validation, fetch and async/await</li>
+        <li><strong>APIs (still developing):</strong> requesting and using data from web services</li>
+        <li><strong>Artificial intelligence:</strong> foundational AI knowledge and practical skills, which I will build in Phase 2 of my apprenticeship</li>
+        <li><strong>Accessibility testing:</strong> checking websites with a keyboard, a screen reader and browser zoom</li>
+      </ul>
+    </section>
+
+    <!-- EDUCATION AND CERTIFICATIONS
+         Each item lists the program or certificate name, the institution or
+         issuing organization, and the completion year or "In progress".
+         Ongoing training is clearly marked as in progress, not completed. -->
+    <section id="education">
+      <h2>Education and certifications</h2>
+
+      <h3>Education and training</h3>
+      <ul class="credential-list">
+        <li>
+          <p class="credential-name">AI Apprenticeship Program</p>
+          <p>CNIB</p>
+          <p>In progress, expected completion March 2027</p>
+        </li>
+        <li>
+          <p class="credential-name">College Diploma, Computer Systems Technician (Software Support)</p>
+          <p>Mohawk College, Hamilton, Ontario</p>
+          <p>Completed 2019</p>
+        </li>
+        <li>
+          <p class="credential-name">Bachelor of Engineering, Computer Science</p>
+          <p>Gujarat Technological University, Gujarat, India</p>
+          <p>Completed 2016</p>
+        </li>
+      </ul>
+
+      <h3>Certifications</h3>
+      <ul class="credential-list">
+        <li>
+          <p class="credential-name">Google Data Analytics Professional Certificate</p>
+          <p>Google, through Coursera</p>
+        </li>
+        <li>
+          <p class="credential-name">Get Started with Python</p>
+          <p>Google, through Coursera</p>
+        </li>
+        <li>
+          <p class="credential-name">Introduction to Generative AI</p>
+          <p>Google Cloud, through Coursera</p>
+        </li>
+        <li>
+          <p class="credential-name">Deloitte Australia Data Analytics Job Simulation</p>
+          <p>Deloitte Australia, through Forage</p>
+          <p>Completed 2025</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- PROJECTS
+         Each project is an article with its own h3 heading and four parts:
+         purpose, what I built, skills used and what I learned.
+         Grid in styles.css places the cards side by side on wide screens
+         and stacks them in one column on narrow screens. -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="project-grid">
+
+        <!-- Project 1: class assignment (Assignment 2) -->
+        <article class="project">
+          <h3>Explore Ontario's Natural Places Website</h3>
+          <p><strong>Purpose:</strong> A class assignment for the CNIB AI Apprenticeship.
+            I built on my Assignment 1 website, a guide to natural places to visit in Ontario,
+            and added a sign up page.</p>
+          <p><strong>What I built:</strong> A four page website with Home, About, Contact
+            and Sign up pages that share the same header, navigation, footer and one
+            external stylesheet. The sign up form includes required fields, a radio button
+            group with a fieldset and legend, a checkbox, a date of birth field, a multiline
+            address box, a Canadian postal code field checked with a pattern, and a file
+            field that accepts more than one file.</p>
+          <p><strong>Skills used:</strong> HTML forms and input types, labels, fieldset
+            and legend, aria-describedby, CSS selectors (element, class, ID, direct child,
+            descendant and grouped), box-sizing and :focus-visible.</p>
+          <p><strong>What I learned:</strong> How to link every label and hint to its form
+            control so a screen reader announces the field name and the postal code format,
+            and how to use a pattern so the browser blocks a postal code in the wrong format.</p>
+        </article>
+
+        <!-- Project 2: data analytics capstone project -->
+        <article class="project">
+          <h3>Cyclistic Bike Share Analysis</h3>
+          <p><strong>Purpose:</strong> The capstone project for the Google Data Analytics Professional
+            Certificate, comparing how casual riders and members use a bike share service.</p>
+          <p><strong>What I built:</strong> I combined 12 monthly CSV files into one SQL Server
+            table of more than 4.2 million ride records, removed invalid records, and presented three
+            recommendations in an interactive Tableau dashboard.</p>
+          <p><strong>Skills used:</strong> SQL Server, SQL CASE logic and date functions,
+            Tableau, Excel and data cleaning.</p>
+          <p><strong>What I learned:</strong> How to check a large dataset for missing values,
+            inconsistent IDs and outliers before analysis. The analysis showed that casual
+            riders averaged 23.0 minute rides, compared with 12.3 minutes for members.</p>
+        </article>
+
+        <!-- Project 3: data analytics job simulation -->
+        <article class="project">
+          <h3>Deloitte Australia Data Analytics Job Simulation</h3>
+          <p><strong>Purpose:</strong> A Forage job simulation, completed in July 2025,
+            based on data analysis tasks at Deloitte Australia.</p>
+          <p><strong>What I built:</strong> I flattened nested JSON data with more than
+            160,000 records from 36 machines across 4 factories into a clean table,
+            and built a Tableau dashboard of machine downtime by factory and device type.</p>
+          <p><strong>Skills used:</strong> Python (pandas), Google Colab, Tableau and
+            Excel formulas (nested IF and ABS).</p>
+          <p><strong>What I learned:</strong> How to turn nested JSON into a table with
+            pandas. The dashboard showed that one factory caused about 47% of total downtime.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- RESUME
+         The PDF is stored in the project folder, so a relative path is used.
+         The download attribute asks the browser to download the file. It works
+         here because the PDF is hosted with the website, not on a cloud service. -->
+    <section id="resume">
+      <h2>Resume</h2>
+      <p><a href="Kishan_Patel_Resume.pdf" download>Download my resume (PDF)</a></p>
+    </section>
+
+    <!-- CONTACT AND PROFILES
+         mailto opens the visitor's email app with a new message addressed to me.
+         It does not send anything automatically.
+         Link text names each destination clearly for screen reader users. -->
+    <section id="contact">
+      <h2>Contact and profiles</h2>
+      <ul class="contact-list">
+        <li><a href="mailto:pkishan135@gmail.com">Email me at pkishan135@gmail.com</a></li>
+        <li><a href="https://github.com/Kishan153">My GitHub profile</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER =====
+       Back to top link returns to the header (id="header"),
+       followed by my name and the copyright notice. -->
+  <footer>
+    <p><a href="#header">Back to top</a></p>
+    <p>&copy; 2026 Kishan Patel. All rights reserved.</p>
+  </footer>
+</body>
+</html>

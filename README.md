@@ -1,6 +1,6 @@
 # Kishan Patel Portfolio
 
-A one page personal portfolio website created for the CNIB AI Apprenticeship, Weeks 5 and 6 assignment.
+A one page personal portfolio website created for the CNIB AI Apprenticeship.
 
 Live website: https://kishan153.github.io/portfolio/
 
@@ -9,11 +9,11 @@ Live website: https://kishan153.github.io/portfolio/
 - index.html: the only HTML page, containing all portfolio sections
 - styles.css: the external stylesheet linked from index.html
 - images: my profile photograph
-- Kishan_Patel_Resume.pdf: my résumé, available to view and download from the website
+- Kishan_Patel_Resume.pdf: my resume, available to view and download from the website
 
 ## Built with
 
-HTML and CSS only. The project does not use JavaScript.
+HTML and CSS only.
 
 ## Accessibility features
 
