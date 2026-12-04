@@ -1,0 +1,315 @@
+/*
+  Kishan Patel Portfolio: external stylesheet
+  Linked from index.html with a relative path.
+
+  Colour contrast (checked with the WCAG contrast formula, target 4.5:1 or higher):
+  Body text #1f1f1f on white #ffffff ............ 16.48:1
+  Headings #0b3d5c on white #ffffff ............. 11.44:1
+  Links #0a4f8a on white #ffffff ................ 8.41:1
+  Links #0a4f8a on navigation #e8f0f6 ........... 7.30:1
+  Links #0a4f8a on project cards #f4f7fa ........ 7.82:1
+  Text #1f1f1f on project cards #f4f7fa ......... 15.33:1
+  White text on header and footer #0b3d5c ....... 11.44:1
+  Tagline #dce8f1 on header #0b3d5c ............. 9.18:1
+  Focus outline #b3261e on white #ffffff ........ 6.54:1
+  See the AI review comment at the top of index.html.
+*/
+
+/* ===== BASE RULES ===== */
+
+/* border-box makes padding and borders count inside an element's width,
+   which keeps boxes from growing wider than planned. */
+* {
+  box-sizing: border-box;
+}
+
+/* Readable font with fallbacks, a relative text size and comfortable line spacing.
+   overflow-wrap stops long words, such as my email address, from causing
+   horizontal scrolling at high zoom. */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #1f1f1f;
+  background-color: #ffffff;
+  overflow-wrap: break-word;
+}
+
+/* AI suggested; Header, navigation, main content and footer share the same side padding.
+   max() keeps at least 1rem of space on small screens and centres the content
+   at a maximum width of 60rem on large screens. */
+header,
+nav,
+main,
+footer {
+  padding-left: max(1rem, calc((100% - 60rem) / 2));
+  padding-right: max(1rem, calc((100% - 60rem) / 2));
+}
+
+/* Headings use one dark blue colour and tighter line spacing. */
+h1,
+h2,
+h3 {
+  color: #0b3d5c;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.75rem;
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid #0b3d5c;
+}
+
+h3 {
+  font-size: 1.3rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+/* ===== LINKS AND KEYBOARD FOCUS ===== */
+
+/* Links stay underlined so they are easy to identify without relying on colour.
+   Visited links keep the same colour so the contrast stays the same. */
+a,
+a:visited {
+  color: #0a4f8a;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* A thicker underline on hover gives mouse users extra feedback. */
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* Clear keyboard focus indicator: a thick outline with a small gap
+   around the focused link. */
+a:focus-visible {
+  outline: 3px solid #b3261e;
+  outline-offset: 3px;
+}
+
+/* ===== SKIP LINK ===== */
+
+/* The skip link is always visible at the very top of the page,
+   so keyboard users can find it easily.
+   Its left margin lines it up with the page content. */
+.skip-link,
+.skip-link:visited {
+  display: inline-block;
+  margin: 0.5rem max(1rem, calc((100% - 60rem) / 2));
+  padding: 0.5rem 1rem;
+  color: #ffffff;
+  background-color: #0b3d5c;
+  font-weight: bold;
+}
+
+/* ===== HEADER (WELCOME) ===== */
+
+header {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  color: #ffffff;
+  background-color: #0b3d5c;
+}
+
+/* The h1 inside the header is white to match the dark background. */
+header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2.5rem;
+  color: #ffffff;
+}
+
+.tagline {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  color: #dce8f1;
+}
+
+header p {
+  max-width: 45rem;
+}
+
+/* ===== NAVIGATION ===== */
+
+nav {
+  background-color: #e8f0f6;
+  border-bottom: 1px solid #7a8b99;
+}
+
+/* Flexbox lines the links up in a row and wraps them onto new lines
+   when the screen is narrow or zoomed in. The order matches the HTML,
+   so the visual order and keyboard order are the same. */
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0.75rem 0;
+  list-style: none;
+}
+
+/* Padding gives each link a larger area to click or tap. */
+.nav-list a {
+  display: inline-block;
+  padding: 0.25rem 0;
+  font-weight: bold;
+}
+
+/* ===== MAIN CONTENT SECTIONS ===== */
+
+main {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+/* Space between sections. scroll-margin-top leaves a little room above
+   a section when a bookmark link jumps to it. */
+section {
+  margin: 2rem 0 2.5rem;
+  scroll-margin-top: 1rem;
+}
+
+/* ===== ABOUT ME ===== */
+
+/* Flexbox stacks the photo above the text by default (narrow screens).
+   The media query near the end of this file places them side by side. */
+.about-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* The photo can never be wider than its container, and height: auto
+   keeps its shape. */
+.profile-photo {
+  display: block;
+  width: 14rem;
+  max-width: 100%;
+  height: auto;
+  border: 3px solid #0b3d5c;
+  border-radius: 0.5rem;
+}
+
+.about-layout p {
+  margin-top: 0;
+}
+
+/* ===== SKILLS ===== */
+
+.skill-list {
+  padding-left: 1.5rem;
+}
+
+.skill-list li {
+  margin-bottom: 0.5rem;
+}
+
+/* ===== EDUCATION AND CERTIFICATIONS ===== */
+
+/* Each credential is shown as a block with a coloured left border. */
+.credential-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credential-list li {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #0b3d5c;
+  background-color: #f4f7fa;
+}
+
+.credential-list p {
+  margin: 0;
+}
+
+.credential-name {
+  font-weight: bold;
+}
+
+/* ===== PROJECTS ===== */
+
+/* AI suggested; Grid shows the project cards in one column by default.
+   The media query near the end of this file changes it to three columns. */
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+/* Each card has a border, padding and a light background to group its content. */
+.project {
+  padding: 1.25rem;
+  border: 1px solid #7a8b99;
+  border-radius: 0.5rem;
+  background-color: #f4f7fa;
+}
+
+.project h3 {
+  margin-top: 0;
+}
+
+.project p {
+  margin: 0 0 0.75rem;
+}
+
+/* ===== RESUME AND CONTACT ===== */
+
+.contact-list {
+  padding-left: 1.5rem;
+}
+
+.contact-list li {
+  margin-bottom: 0.5rem;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  color: #ffffff;
+  background-color: #0b3d5c;
+}
+
+footer p {
+  margin: 0.25rem 0;
+}
+
+/* Footer links are white so they contrast with the dark background (11.44:1). */
+footer a,
+footer a:visited {
+  color: #ffffff;
+}
+
+/* A white focus outline stays visible on the dark footer. */
+footer a:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* ===== MEDIA QUERIES ===== */
+
+/* AI suggested; Medium screens and wider (40rem is about 640 pixels at normal zoom):
+   the photo sits beside the About me text.
+   Using rem means the layout switches back to one column when the page is zoomed in. */
+@media (min-width: 40rem) {
+  .about-layout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .profile-photo {
+    flex-shrink: 0;
+  }
+}
+
+/* AI suggested; Large screens (64rem is about 1024 pixels at normal zoom):
+   the three project cards sit side by side. */
+@media (min-width: 64rem) {
+  .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
